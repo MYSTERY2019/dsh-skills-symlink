@@ -38,6 +38,8 @@ rank（`project-dsh`、`project-agents`、`custom`、`user-dsh`、`user-agents`�
 - 不可读的 `SKILL.md`（是目录，报 `EISDIR`）不再连累项目里其他技能：DSH 0.3 只跳过这一条而不是整个
   根；审计测试改为断言可读技能在两条线上都还在。
 
+---
+
 ## 0.4.0 - 2026-11-04
 
 First release under the unified name. The repository, the npm package, the plugin id and the
@@ -102,3 +104,59 @@ If you installed an earlier build, these identifiers moved:
 - Package name is `dsh-skills-symlink`; `dsh plugin remove` takes the new name.
 - Settings namespace is `dsh-skills-symlink`, so settings saved under the old name are not read.
 - Diagnostics log is `dsh-skills-symlink.log`, with lines prefixed `dsh-skills-symlink:`.
+
+---
+
+## 0.4.0 中文说明 - 2026-11-04
+
+统一改名后的首个版本。仓库名、npm 包名、插件 id 与诊断日志名统一为 `dsh-skills-symlink`。
+
+`v0.4.0` 这个 tag 在 2026-11-04 被移动到包含下列安全与健壮性修复的提交上。从更早的 tag 装过的实例不会
+自动更新：先把插件移除，再重新添加。
+
+安全：
+
+- `allowExternalPaths: false` 按真实路径判定。配置出来的根、分类目录或单个技能目录只要是指向项目外的符号
+  链接就拒绝；加载技能正文时还会再查一次该技能文件的真实路径。
+- 设置接口迁到宿主自有连接上的 `/api/dsh-skills-symlink/config`，因此能过 DSH 的登录校验与 Host/Origin
+  校验。它只服务 DSH 已知的工作区；POST 必须同源、`application/json`、不超过 16 KiB；写入时若 `.dsh`
+  目录或配置文件本身是符号链接则拒绝。
+- 保存前先校验，写入是原子的（先写临时文件再改名）。被拒绝的保存不会动原文件。
+
+健壮性：
+
+- 插件行里的非法数字（`configWatchIntervalMs: 0`、`maxDepth: 2.5` 等）回退到默认值并写警告，而不是让
+  DSH 起不来。
+- `.dsh/skill-paths.yaml` 里写了 `maxDepth`、`ignore` 这类插件选项会被忽略并给出提示；单条非法路径只丢
+  这一条，不会清空整个项目。
+- 为等新技能而监视的空目录不再占用 `maxRoots`。
+- 被遮蔽的技能在任何 `maxDepth` 下都带上两边路径报一次，组合发生变化时再报一次。
+- 每个根都通过独立的单根扫描器扫描；诊断异步写入；相对路径的 `logFile` 按 profile 目录解析。
+- `engines.dsh` 与 DSH 的 peer 依赖为 `>=0.2.1-rc.5 <0.3.0`；`docs/` 不再打进 tarball。
+
+打包：
+
+- `docs/` 恢复随包发布：两份 README 都内嵌它的图，缺了就是四张破图。
+- `.gitattributes` 钉住 `eol=lf`。有两个测试在代码围栏与正则里匹配 `\n`，所以开了 `core.autocrlf` 的
+  Windows 检出会因为这些与代码无关的原因失败。
+- `scripts/post-install-check.mjs` 会报出「根解析到 0 个技能、但技能目录其实在下一层」，并告诉你
+  `maxDepth` 该调到几。这正是深度给浅时的失败形态，否则表现为分类目录静默为空。
+- `scripts/post-install-check.mjs` 随包发布。它报告插件装在哪个 profile、宿主实际加载了哪个版本、某个
+  项目解析出什么，任一项不一致就以非零码退出。测试看不见「装了旧版没更新」或「宿主从没重启」，它能。
+- DSH 范围是 `>=0.2.1-rc.5`，不设上界。闭合范围会让宿主在下一个小版本上静默跳过整个插件，比直接报错
+  更难发现。
+
+设置卡片显示项目实际解析出的内容：
+
+- 读一个项目，卡片按展开顺序列出它扫过的每个根，以及每个根下面的技能名。列的是 `maxDepth` 产生的
+  结果，不是 yaml 里那几行。
+- 只为监视而存在的目录，与真正贡献技能的根分开列出。
+- 错误按错误码、用卡片当前语言显示。
+
+从更早的构建装过的，以下标识都变了：
+
+- 插件 id 是 `dsh-skills-symlink`（原 `project-skill-paths`）。要改 profile 的 `cordis.patch.yml` 里那
+  一行 `- id:`，否则插件会退到 `maxDepth: 1` 与 `allowExternalPaths: false`。
+- 包名是 `dsh-skills-symlink`；`dsh plugin remove` 要用新名字。
+- 设置命名空间是 `dsh-skills-symlink`，旧名字下保存的设置不会被读取。
+- 诊断日志是 `dsh-skills-symlink.log`，行首前缀 `dsh-skills-symlink:`。
