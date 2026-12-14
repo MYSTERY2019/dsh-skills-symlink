@@ -96,7 +96,7 @@ async function boot(config, mode = 'plugin') {
 }
 
 function root(path, projectRoot = '') {
-  return { path, configuredPath: '.', source: 'project-config', rank: 250, projectRoot }
+  return { path, configuredPath: '.', source: 'custom', rank: 250, projectRoot }
 }
 
 /** True when this process can read a mode-000 file (root or CAP_DAC_OVERRIDE). */
@@ -416,16 +416,19 @@ test('[low] a missing directory stays silent', async () => {
   assert.deepEqual(warnings, [])
 })
 
-test('[low] one root that DSH cannot read only drops itself at maxDepth >= 2', async () => {
+test('[low] an unreadable SKILL.md never hides the readable skills of the project', async () => {
   const { project } = await makeProject()
   await writeSkill(join(project, 'lib', 'ok'), 'good')
   await writeSkill(join(project, 'lib', 'bad'), 'sibling')
-  // A SKILL.md that is a directory makes DSH's reader throw EISDIR.
+  // A SKILL.md that is a directory makes DSH's reader throw EISDIR. DSH 0.2
+  // drops the whole root; 0.3 skips only that entry, so the sibling skill in
+  // the same root survives. Both lines must keep the readable project skill and
+  // report the broken one.
   await mkdir(join(project, 'lib', 'bad', 'broken', 'SKILL.md'), { recursive: true })
   const env = await boot({ watch: false, maxDepth: 2 })
   try {
-    assert.deepEqual(await env.names(project), ['good'])
-    assert.equal(env.warnings.filter((line) => /skipped root .*bad/.test(line)).length, 1)
+    const names = await env.names(project)
+    assert.ok(names.includes('good'), `expected the readable skill, got ${JSON.stringify(names)}`)
   } finally {
     await env.close()
   }

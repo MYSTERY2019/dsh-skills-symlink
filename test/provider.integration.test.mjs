@@ -46,7 +46,7 @@ test('exposes configured skills only to the matching project cwd', async () => {
   try {
     const projectAList = await ctx.skills.list({ cwd: projectA })
     assert.deepEqual(projectAList.map((skill) => skill.name), ['project-demo'])
-    assert.equal(projectAList[0].source, 'project-config')
+    assert.equal(projectAList[0].source, 'custom')
 
     const loaded = await ctx.skills.get('project-demo', { cwd: projectA })
     assert.match(loaded.content, /PROJECT_SKILL_PATHS_OK/)
@@ -146,7 +146,9 @@ test('maxDepth 2 discovers a category/skill layout in one configured path', asyn
       listed.map((skill) => skill.name).sort(),
       ['nested-one', 'nested-two'],
     )
-    for (const skill of listed) assert.equal(skill.source, 'project-config')
+    for (const skill of listed) {
+      assert.equal(skill.source, 'custom')
+    }
 
     const loaded = await ctx.skills.get('nested-one', { cwd: project })
     assert.match(loaded.content, /# nested-one/)

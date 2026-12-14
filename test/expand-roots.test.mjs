@@ -6,7 +6,7 @@ import test from 'node:test'
 
 import { expandSkillRoots, resolveSkillRoots } from '../lib/project-config.js'
 
-const ROOT = { path: '', configuredPath: '.', source: 'project-config', rank: 250, projectRoot: '' }
+const ROOT = { path: '', configuredPath: '.', source: 'custom', rank: 250, projectRoot: '' }
 
 async function makeLibrary() {
   const base = await mkdtemp(join(tmpdir(), 'dsh-expand-roots-'))
@@ -87,7 +87,7 @@ test('expanded roots keep source, rank and projectRoot', async () => {
   const { library, base } = await makeLibrary()
   const expanded = await expandSkillRoots([root(library, base)], { maxDepth: 2 })
   for (const entry of expanded) {
-    assert.equal(entry.source, 'project-config')
+  assert.equal(entry.source, 'custom')
     assert.equal(entry.rank, 250)
     assert.equal(entry.projectRoot, base)
     assert.equal(entry.configuredPath, '.')

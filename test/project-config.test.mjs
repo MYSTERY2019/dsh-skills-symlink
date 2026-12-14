@@ -8,6 +8,8 @@ import {
   findProjectRoot,
   isInside,
   parseProjectSkillConfig,
+  PROJECT_SKILL_RANK,
+  PROJECT_SKILL_SOURCE,
   resolveConfigPath,
   resolveSkillRoots,
 } from '../lib/project-config.js'
@@ -40,8 +42,8 @@ test('resolves project paths, removes duplicates, and assigns project rank', () 
   const roots = resolveSkillRoots(project, ['.codex/skills', '.codex/skills'])
   assert.equal(roots.length, 1)
   assert.equal(roots[0].path, resolve(project, '.codex/skills'))
-  assert.equal(roots[0].source, 'project-config')
-  assert.equal(roots[0].rank, 250)
+  assert.equal(roots[0].source, PROJECT_SKILL_SOURCE)
+  assert.equal(roots[0].rank, PROJECT_SKILL_RANK)
 })
 
 test('blocks external paths unless explicitly enabled', () => {

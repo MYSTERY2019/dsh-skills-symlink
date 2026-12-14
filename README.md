@@ -208,6 +208,10 @@ The lower rank wins:
 | Global `customSkillDirs` | 300 |
 | User-level folders | 400 / 500 |
 
+DSH 0.3 looks up a root's rank from its source label instead of reading the rank the plugin hands
+over, so the plugin labels its roots `custom` and stamps 250 on every skill it lists: the table is
+the same on 0.2 and 0.3.
+
 Between this plugin's own roots, the order is depth (shallower first), then `skillPaths` order, then code-point order of folder names (`B` sorts before `a`).
 
 Every shadowed copy is logged with the `SKILL.md` paths of both sides, at `maxDepth: 1` too, and again when the set of clashes changes.

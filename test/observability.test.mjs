@@ -64,7 +64,9 @@ test('package.json declares the dsh requirement where DSH 0.2 reads it', async (
   for (const name of ['@deepseek-ai/dsh-skill', '@deepseek-ai/dsh-skill-filesystem']) {
     assert.doesNotMatch(manifest.peerDependencies[name], /^\^0\./, `${name} must not use a caret 0.x range`)
     assert.equal(manifest.peerDependencies[name], manifest.engines.dsh)
-    assert.equal(manifest.devDependencies[name], '0.2.1-rc.5', `${name}: tests run against the 0.2 host packages`)
+    // The peer range admits both host lines; the dev pin follows the newest one
+    // (0.3) because that is where the skill-rank contract changed.
+    assert.equal(manifest.devDependencies[name], '0.3.0-rc.1', `${name}: tests run against the 0.3 host packages`)
   }
   assert.equal(VERSION, manifest.version)
 })
