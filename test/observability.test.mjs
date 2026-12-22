@@ -65,8 +65,8 @@ test('package.json declares the dsh requirement where DSH 0.2 reads it', async (
     assert.doesNotMatch(manifest.peerDependencies[name], /^\^0\./, `${name} must not use a caret 0.x range`)
     assert.equal(manifest.peerDependencies[name], manifest.engines.dsh)
     // The peer range admits both host lines; the dev pin follows the newest one
-    // (0.3) because that is where the skill-rank contract changed.
-    assert.equal(manifest.devDependencies[name], '0.3.0-rc.1', `${name}: tests run against the 0.3 host packages`)
+    // (0.3.0-rc.4 is the running host) because that is where the skill-rank contract changed.
+    assert.equal(manifest.devDependencies[name], '0.3.0-rc.4', `${name}: tests run against the 0.3 host packages`)
   }
   assert.equal(VERSION, manifest.version)
 })

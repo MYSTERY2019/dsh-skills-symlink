@@ -37,12 +37,12 @@ DSH 换成了技能根，用 `customSkillDirs` 配。迁过来会撞上三件事
 
 ## 📦 安装
 
-需要 DSH `>=0.2.1-rc.5 <0.3.0`（0.2.x）、Node.js `^22.19.0 || >=24.0.0`，安装时要能访问 GitHub。
+需要 DSH `>=0.2.1-rc.5`（0.2.x 与 0.3.x 两条线，已在 0.3.0-rc.4 上验证）、Node.js `^22.19.0 || >=24.0.0`，安装时要能访问 GitHub。
 
 **DSH Desktop：** 打开侧边栏 **Plugins** 页面，添加
 
 ```text
-github:MYSTERY2019/dsh-skills-symlink#v0.4.0
+github:MYSTERY2019/dsh-skills-symlink#v0.5.1
 ```
 
 装完重启 DSH，Plugins 页面里应该能看到 `dsh-skills-symlink`。0.2.x 的命令行 `dsh` 会拒绝 `--profile desktop`，所以 Desktop 只能在 Plugins 页面装。
@@ -50,7 +50,7 @@ github:MYSTERY2019/dsh-skills-symlink#v0.4.0
 **其他 profile（例如 `web`）用命令行：**
 
 ```bash
-dsh plugin --profile web add github:MYSTERY2019/dsh-skills-symlink#v0.4.0
+dsh plugin --profile web add github:MYSTERY2019/dsh-skills-symlink#v0.5.1
 ```
 
 也可以下载 Release 里的 `dsh-skills-symlink-0.4.0.tgz`，把上面的 `github:...` 换成这个文件的路径。
@@ -223,7 +223,7 @@ DSH 0.3 是按根对象的**来源名**查表得 rank，不再读插件交过去
 
 本仓库是 [NeoRrrr/dsh-project-skill-paths](https://github.com/NeoRrrr/dsh-project-skill-paths) v0.3.0 的 fork。
 
-| | 上游 v0.3.0 | 这里 v0.4.0 |
+| | 上游 v0.3.0 | 这里 v0.5.1 |
 |---|:--:|:--:|
 | 项目级 `skillPaths` | ✅ | ✅ |
 | 设置卡片 | ✅ | ✅ |

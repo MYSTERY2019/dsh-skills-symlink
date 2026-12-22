@@ -37,12 +37,12 @@ This plugin moves the paths into the project, one `.dsh/skill-paths.yaml` per pr
 
 ## 📦 Install
 
-Requires DSH `>=0.2.1-rc.5 <0.3.0` (the 0.2.x line), Node.js `^22.19.0 || >=24.0.0`, and access to GitHub while installing.
+Requires DSH `>=0.2.1-rc.5` (the 0.2.x and 0.3.x lines; tested on 0.3.0-rc.4), Node.js `^22.19.0 || >=24.0.0`, and access to GitHub while installing.
 
 **DSH Desktop:** open **Plugins** in the sidebar and add
 
 ```text
-github:MYSTERY2019/dsh-skills-symlink#v0.4.0
+github:MYSTERY2019/dsh-skills-symlink#v0.5.1
 ```
 
 Restart DSH afterwards; `dsh-skills-symlink` should appear on the Plugins page. The 0.2.x `dsh` CLI refuses `--profile desktop`, so Desktop installs from the Plugins page only.
@@ -50,7 +50,7 @@ Restart DSH afterwards; `dsh-skills-symlink` should appear on the Plugins page. 
 **Other profiles (for example `web`) from the command line:**
 
 ```bash
-dsh plugin --profile web add github:MYSTERY2019/dsh-skills-symlink#v0.4.0
+dsh plugin --profile web add github:MYSTERY2019/dsh-skills-symlink#v0.5.1
 ```
 
 You can also download `dsh-skills-symlink-0.4.0.tgz` from the Release and pass its path instead of the `github:...` spec.
@@ -228,7 +228,7 @@ The plugin reads files only while DSH resolves skills, and writes only the selec
 
 This repository is a fork of [NeoRrrr/dsh-project-skill-paths](https://github.com/NeoRrrr/dsh-project-skill-paths) v0.3.0.
 
-| | upstream v0.3.0 | here v0.4.0 |
+| | upstream v0.3.0 | here v0.5.1 |
 |---|:--:|:--:|
 | Per-project `skillPaths` | ✅ | ✅ |
 | Settings card | ✅ | ✅ |

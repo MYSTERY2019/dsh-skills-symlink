@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.5.1 - 2026-12-22
+
+Verified on DSH `0.3.0-rc.4`, the release the current Desktop build ships. The runtime code is
+unchanged from 0.5.0: `0.3.0-rc.4` still maps the closed set of source names to ranks and still
+rejects a candidate whose `rank` is not a finite number, so the `custom` label and the stamped 250
+that 0.5.0 introduced pass its registry unchanged.
+
+- Development dependencies move to `@deepseek-ai/dsh-skill` and
+  `@deepseek-ai/dsh-skill-filesystem` `0.3.0-rc.4` (with `@deepseek-ai/cordis` `~4.2.1`), and the
+  whole suite runs against them. `engines.dsh` stays `>=0.2.1-rc.5`, which admits both host lines.
+- `package-lock.json` is regenerated against `registry.npmjs.org` for the new pins.
+- Both READMEs now state the real requirement (`>=0.2.1-rc.5`, 0.2.x and 0.3.x) and install
+  `#v0.5.1` instead of `#v0.4.0`.
+
+---
+
+## 0.5.1 中文说明 - 2026-12-22
+
+在 DSH `0.3.0-rc.4`（当前 Desktop 版本自带的发行版）上验证通过。运行时逻辑与 0.5.0 相同：
+`0.3.0-rc.4` 仍按闭合的来源名查表得 rank，仍拒绝 `rank` 不是有限数的候选，所以 0.5.0 改用的
+`custom` 来源名与盖上的 250 原样通过注册表校验。
+
+- 开发依赖升到 `@deepseek-ai/dsh-skill` / `@deepseek-ai/dsh-skill-filesystem` `0.3.0-rc.4`
+  （`@deepseek-ai/cordis` 升到 `~4.2.1`），全量测试在新依赖上重跑通过。`engines.dsh` 仍是
+  `>=0.2.1-rc.5`，两条宿主线都接受。
+- `package-lock.json` 按新依赖重新生成，解析地址统一为 `registry.npmjs.org`。
+- 两份 README 的兼容说明改为真实的 `>=0.2.1-rc.5`（0.2.x 与 0.3.x 都支持），安装命令改用
+  `#v0.5.1`，不再指向 `#v0.4.0`。
+
+---
+
 ## 0.5.0 - 2026-12-14
 
 Works on DSH 0.3 again. `@deepseek-ai/dsh-skill-filesystem` 0.3.0-rc.1 derives a
