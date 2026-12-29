@@ -199,6 +199,51 @@ test('[high] the route refuses folders that are not DSH workspaces, for reading 
   }
 })
 
+test('[high] the route resolves DSH 0.4 workspace paths from the client snapshot and environment records', async () => {
+  const { base, project } = await fixture('dsh-sec-ws04-')
+  const stranger = join(base, 'stranger')
+  await mkdir(stranger, { recursive: true })
+  const env = await bootPlugin({ watch: false }, {
+    clientWorkspaces: { list: { getSnapshot: () => ({ items: [{ workspaceId: 'w1', path: project }] }) } },
+    workspaceRegistry: {
+      list: async () => [{ id: 'w1', defaultEnvironmentId: 'e1' }],
+      environments: {
+        mainDirectory: (id) => (id === 'e1' ? project : undefined),
+      },
+    },
+  })
+  try {
+    const ok = await env.get({ projectRoot: project })
+    assert.equal(ok.status, 200)
+    assert.equal(ok.body.projectRoot, project)
+    const denied = await env.get({ projectRoot: stranger })
+    assert.equal(denied.status, 403)
+    assert.equal(denied.body.code, 'not-a-workspace')
+  } finally {
+    await env.close()
+    await rm(base, { recursive: true, force: true })
+  }
+})
+
+test('[high] DSH 0.4 registry without .path still recognises its workspaces via environments', async () => {
+  const { base, project } = await fixture('dsh-sec-ws04reg-')
+  const env = await bootPlugin({ watch: false }, {
+    workspaceRegistry: {
+      list: async () => [{ id: 'w1', defaultEnvironmentId: 'e1' }],
+      environments: {
+        require: (id) => (id === 'e1' ? { resources: [{ kind: 'dir', path: project }] } : undefined),
+      },
+    },
+  })
+  try {
+    const ok = await env.get({ projectRoot: project })
+    assert.equal(ok.status, 200)
+  } finally {
+    await env.close()
+    await rm(base, { recursive: true, force: true })
+  }
+})
+
 test('[high] POST needs same origin, application/json and at most 16 KiB', async () => {
   const { base, project } = await fixture('dsh-sec-post-')
   const env = await bootPlugin({ watch: false }, { workspaces: [project] })

@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.5.2 - 2026-12-30
+
+Fixed the Skills overview on DSH 0.4.x, where workspaces other than the active one showed
+`this folder is not a workspace DSH knows`. DSH 0.4 stores each workspace directory in its default
+environment record rather than on the Workspace entity, so `workspaceRegistry.list()` no longer had
+a `.path` to read and the route's workspace whitelist stayed empty until a session visited a project.
+
+- `knownProjectRoots()` now reads `ctx.workspaces.list.getSnapshot().items` (the same snapshot the
+  settings page renders), falls back to `workspaceRegistry.environments.mainDirectory()` /
+  `require().resources[0].path`, and still accepts the older `.path` shape on DSH 0.2/0.3.
+- Added regression tests for both DSH 0.4 sources; `npm run check` passes (88 pass, 13 skipped) and
+  `npm pack --dry-run` ships all 28 files including `docs/`.
+- READMEs now list the 0.4.x line and install `#v0.5.2`. `engines.dsh` stays `>=0.2.1-rc.5`.
+
+---
+
+## 0.5.2 中文说明 - 2026-12-30
+
+修复 DSH 0.4.x 上「Skill 总览」中除当前会话所用项目外，其他工作区都显示「这个目录不是 DSH 已打开的工作区」
+的问题。DSH 0.4 把工作区目录移到了默认 environment 记录里，Workspace 实体本身不再有 `.path`；插件原先只读
+`workspaceRegistry.list()` 上的 `.path`，导致设置接口的工作区白名单一直为空，只有被会话访问过的项目能侥幸通过。
+
+- `knownProjectRoots()` 优先读取 `ctx.workspaces.list.getSnapshot().items`（与设置页同一数据源），
+  并兼容 `workspaceRegistry.environments.mainDirectory()` / `require().resources[0].path` 以及
+  DSH 0.2/0.3 旧的 `.path` 形态。
+- 补了 DSH 0.4 两种数据源的回归测试；`npm run check` 全量通过（88 通过、13 跳过），
+  `npm pack --dry-run` 核对 28 个文件（含 `docs/`）齐全。
+- 两份 README 补上 0.4.x 兼容说明，安装命令改为 `#v0.5.2`；`engines.dsh` 保持 `>=0.2.1-rc.5`。
+
+---
+
 ## 0.5.1 - 2026-12-22
 
 Verified on DSH `0.3.0-rc.4`, the release the current Desktop build ships. The runtime code is

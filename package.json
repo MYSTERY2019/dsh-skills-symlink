@@ -1,6 +1,6 @@
 {
   "name": "dsh-skills-symlink",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Project-scoped custom SKILL roots for DeepSeek Harness, with multi-level (category) discovery",
   "keywords": [
     "deepseek-harness",

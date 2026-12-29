@@ -11,7 +11,7 @@ import ProjectSkillPaths from '../lib/index.js'
 export const ORIGIN = 'http://127.0.0.1:43120'
 export const HOST_INTERNAL_URL = 'http://dsh.internal'
 
-export async function bootPlugin(config = {}, { workspaces = [], profileDir, connection = true } = {}) {
+export async function bootPlugin(config = {}, { workspaces = [], profileDir, connection = true, workspaceRegistry, clientWorkspaces } = {}) {
   const ctx = new Context()
   if (profileDir !== undefined) ctx.provide('profileContext', { name: 'fixture', dir: profileDir })
   const info = []
@@ -30,7 +30,8 @@ export async function bootPlugin(config = {}, { workspaces = [], profileDir, con
     })
   }
   const workspaceList = [...workspaces]
-  ctx.provide('workspaceRegistry', { list: async () => workspaceList.map((path) => ({ path })) })
+  ctx.provide('workspaceRegistry', workspaceRegistry ?? { list: async () => workspaceList.map((path) => ({ path })) })
+  if (clientWorkspaces !== undefined) ctx.provide('workspaces', clientWorkspaces)
   const registryFiber = ctx.plugin(SkillRegistry)
   await registryFiber
   const fiber = ctx.plugin(ProjectSkillPaths, config)
